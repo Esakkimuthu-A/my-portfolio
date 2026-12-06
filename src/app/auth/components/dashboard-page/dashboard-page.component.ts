@@ -23,13 +23,13 @@ export class DashboardPageComponent {
     if(text){
       const textLoad = ()=>{
         setTimeout(() => {
-          text.textContent="Frontend Developer"
+          text.textContent="MEAN Stack Developer"
         },0);
         setTimeout(() => {
-          text.textContent="Creative Web Designer"
+          text.textContent="MERN Stack Developer"
         },4000);
         setTimeout(() => {
-          text.textContent="UI/UX Enthusiast"
+          text.textContent="Frontend Developer"
         },8000);
       }
       textLoad();
