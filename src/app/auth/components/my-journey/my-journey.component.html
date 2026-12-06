@@ -1,46 +1,146 @@
-<div fxLayoutAlign="center center" style="overflow: hidden;">
-  <div fxFlex="90%">
-    <div fxLayoutAlign="center center"  class="journy-heading">
-      <h1 data-animation-time="500" data-animation='in' data-animation-name="slideITopFade">My <span>Journey</span></h1>
+<section class="journey-section"
+         [ngClass]="{'light-theme': !commonService?.isDarkTheme}">
+
+  <div class="journey-container">
+
+    <!-- Section Heading -->
+    <div class="journey-heading"
+         data-animation="in"
+         data-animation-name="slideITopFade">
+
+      <span class="section-label">MY BACKGROUND</span>
+      <h1>My <span>Journey</span></h1>
+      <p>My educational background and professional experience.</p>
+
     </div>
-    <div fxLayout="row" fxLayout.lt-md="column" fxLayoutAlign.lt-md="center center" fxLayoutGap="2%" fxLayoutGap.lt-md="5%">
-      <div fxFlex="50%" class="education-content" data-animation='in' data-animation-name="slideInRightFade">
-        <h3>Education</h3>
-        <div *ngFor="let item of educationDetails" fxLayout="row">
-          <div class="side-line" fxLayoutAlign="center center">
-            <div class="side-line-circle">
-              <div class="connection-line"></div>
-            </div>
-          </div>
-          <div class="card">
-            <div fxLayout="row" fxLayoutGap="10px" style="align-items: baseline;">
-              <span class="content-box"></span>
-              <span class="card-year">{{item?.year}}</span>
-            </div>
-            <h2 class="card-content">{{item?.content}}</h2>
-            <span class="card-aboutus">{{item?.aboutUs}}</span>
-          </div>
-        
+
+    <!-- Journey Summary -->
+    <div class="journey-summary">
+
+      <div class="summary-card">
+        <mat-icon>school</mat-icon>
+        <div>
+          <h2>Education</h2>
+          <p>Computer Science & Engineering</p>
         </div>
       </div>
-      <div fxFlex="50%" class="experience-content" data-animation='in' data-animation-name="slideInLeftFade">
-        <h3>Experience</h3>
-        <div *ngFor="let item of experienceDetails" fxLayout="row">
-          <div class="side-line" fxLayoutAlign="center center">
-            <div class="side-line-circle">
-              <div class="connection-line"></div>
-            </div>
-          </div>
-          <div class="card">
-            <div fxLayout="row" fxLayoutGap="10px" style="align-items: baseline;">
-              <span class="content-box"></span>
-              <span class="card-year">{{item?.year}}</span>
-            </div>
-            <h2 class="card-content">{{item?.content}}</h2>
-            <span class="card-aboutus">{{item?.aboutUs}}</span>
-          </div>
+
+      <div class="summary-card">
+        <mat-icon>work_history</mat-icon>
+        <div>
+          <h2>3+ Years</h2>
+          <p>Professional Experience</p>
         </div>
       </div>
+
     </div>
+
+    <!-- Timeline Columns -->
+    <div class="journey-grid">
+
+      <!-- Education -->
+      <div class="timeline-column"
+           data-animation="in"
+           data-animation-name="slideInRightFade">
+
+        <div class="timeline-title">
+          <div class="title-icon">
+            <mat-icon>school</mat-icon>
+          </div>
+          <div>
+            <h2>Education</h2>
+            <p>My academic foundation</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item"
+               *ngFor="let item of educationDetails">
+
+            <div class="timeline-marker">
+              <span></span>
+            </div>
+
+            <div class="journey-card">
+
+              <span class="card-year">{{item?.year}}</span>
+
+              <h3>{{item?.content}}</h3>
+
+              <p>{{item?.aboutUs}}</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Experience -->
+      <div class="timeline-column"
+           data-animation="in"
+           data-animation-name="slideInLeftFade">
+
+        <div class="timeline-title">
+          <div class="title-icon">
+            <mat-icon>work</mat-icon>
+          </div>
+          <div>
+            <h2>Experience</h2>
+            <p>My professional growth</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item"
+               *ngFor="let item of experienceDetails">
+
+            <div class="timeline-marker">
+              <span></span>
+            </div>
+
+            <div class="journey-card">
+
+              <div class="card-top">
+                <span class="card-year">{{item?.year}}</span>
+                <span class="experience-badge">Experience</span>
+              </div>
+
+              <h3>{{item?.content}}</h3>
+
+              <p>{{item?.aboutUs}}</p>
+
+              <div class="technology-list"
+                   *ngIf="item?.technologies?.length">
+
+                <span *ngFor="let tech of item.technologies">
+                  {{tech}}
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Closing Message -->
+    <div class="journey-footer">
+      <mat-icon>trending_up</mat-icon>
+      <p>
+        Always learning, continuously improving, and building
+        better digital experiences.
+      </p>
+    </div>
+
   </div>
-</div>
+
+</section>
